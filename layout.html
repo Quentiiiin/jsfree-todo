@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<head>
+    <style>
+        .done {
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+        }
+
+
+        .checked-button,
+        .unchecked-button {
+            border: 0;
+            font-family: monospace;
+            margin: 1;
+            cursor: pointer;
+        }
+
+        .unchecked-button {
+            background-color: lightgray;
+        }
+
+        .checked-button {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+<h1>{{.PageTitle}}</h1>
+<ul>
+    <form method="post">
+        {{range $index, $todo := .Todos}}
+        <li class="
+            {{if .Done}}
+                done
+            {{end}}
+        ">
+            <button name="todo-index" value="{{$index}}" type="submit"
+                class="{{if .Done}} checked-button{{else}}unchecked-button{{end}}">
+                {{if .Done}}[X]{{else}}[ ]{{end}}
+            </button>
+            {{.Title}}
+        </li>
+        {{end}}
+    </form>
+    <form method="post">
+        <input name="new-todo" type="text" placeholder="new todo...">
+    </form>
+</ul>
